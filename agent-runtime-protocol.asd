@@ -1,9 +1,9 @@
 (defsystem "agent-runtime-protocol"
-  :version "0.1.0"
+  :version "0.1.1"
   :description "CLOS agent runtime protocol for cl-stack (task lifecycle, workspaces, network policy)"
   :author "egao1980"
   :license "MIT"
-  :depends-on ()
+  :depends-on ((:version "cl-stack-pathlib" "0.11.0"))
   :serial t
   :pathname "src"
   :components ((:file "package")
