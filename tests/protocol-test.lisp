@@ -99,3 +99,12 @@
 (deftest describe-unknown-task
   (ok (signals (agent-runtime-protocol:describe-task (%backend) "missing")
                'agent-runtime-protocol:runtime-not-found)))
+
+(deftest default-roots-are-fresh-temp-dirs
+  (let ((a (agent-runtime-protocol:memory-runtime-backend-root (%backend)))
+        (b (agent-runtime-protocol:memory-runtime-backend-root (%backend))))
+    (ok (not (equal a b)))
+    (ok (uiop:directory-exists-p a))
+    (ok (search "agent-runtime-" (namestring a)))
+    (uiop:delete-directory-tree a :validate t)
+    (uiop:delete-directory-tree b :validate t)))

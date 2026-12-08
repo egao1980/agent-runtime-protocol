@@ -19,12 +19,11 @@
           :initform (make-hash-table :test 'equal))))
 
 (defun %unique-temp-root ()
-  (loop
-    (let ((path (merge-pathnames
-                 (format nil "agent-runtime-~a/" (random (expt 36 8)))
-                 (uiop:ensure-directory-pathname (uiop:temporary-directory)))))
-      (unless (probe-file path)
-        (return (uiop:ensure-directory-pathname path))))))
+  "A fresh directory under the OS temp dir (cl-stack-pathlib:make-temp-directory)."
+  (uiop:ensure-directory-pathname
+   (cl-stack-pathlib:path-pathname
+    (cl-stack-pathlib:make-temp-directory :prefix "agent-runtime-"
+                                          :filesystem (cl-stack-pathlib:make-local-filesystem)))))
 
 (defun make-memory-runtime-backend (&key root)
   (let ((root (uiop:ensure-directory-pathname
