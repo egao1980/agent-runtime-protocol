@@ -13,7 +13,7 @@
   :in-order-to ((test-op (test-op "agent-runtime-protocol/tests"))))
 
 (defsystem "agent-runtime-protocol/tests"
-  :depends-on ("agent-runtime-protocol" "rove")
+  :depends-on ("agent-runtime-protocol" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
